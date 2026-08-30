@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizPulse - Simple Business Analytics & Health Check</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Main Navigation Bar -->
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>BizPulse</h1>
+                    <span class="logo-tagline">Business Analytics & Health Check</span>
+                </div>
+            </div>
+
+            <nav class="nav-tabs">
+                <button class="nav-btn active" data-tab="dashboard">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                    Analytics Dashboard
+                </button>
+                <button class="nav-btn" data-tab="records">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                    Business Records
+                </button>
+                <button class="nav-btn" data-tab="insights">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    Smart Insights
+                </button>
+            </nav>
+
+            <div class="header-actions">
+                <button id="btn-load-demo" class="btn btn-secondary" title="Load sample small business records">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                    Load Sample Data
+                </button>
+                <button id="btn-add-record-main" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    + Add Record
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+
+        <!-- TAB 1: ANALYTICS DASHBOARD -->
+        <section id="tab-dashboard" class="tab-content active">
+            <!-- Hero Top Row: Key Metrics -->
+            <div class="metrics-row">
+                <div class="metric-card metric-sales">
+                    <div class="metric-header">
+                        <span class="metric-title">Total Sales / Revenue</span>
+                        <div class="metric-icon icon-green">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                    </div>
+                    <h2 id="total-revenue-val" class="metric-value">$0.00</h2>
+                    <span id="sales-count-lbl" class="metric-subtitle">0 transactions logged</span>
+                </div>
+
+                <div class="metric-card metric-expenses">
+                    <div class="metric-header">
+                        <span class="metric-title">Total Expenses</span>
+                        <div class="metric-icon icon-red">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+                        </div>
+                    </div>
+                    <h2 id="total-expenses-val" class="metric-value">$0.00</h2>
+                    <span id="expense-count-lbl" class="metric-subtitle">0 expense records</span>
+                </div>
+
+                <div class="metric-card metric-profit">
+                    <div class="metric-header">
+                        <span class="metric-title">Net Profit / Loss</span>
+                        <span id="profit-badge" class="status-badge badge-neutral">0% Margin</span>
+                    </div>
+                    <h2 id="net-profit-val" class="metric-value">$0.00</h2>
+                    <span id="profit-status-lbl" class="metric-subtitle">Revenue minus Expenses</span>
+                </div>
+
+                <div class="metric-card metric-debts">
+                    <div class="metric-header">
+                        <span class="metric-title">Money Owed to Me</span>
+                        <div class="metric-icon icon-amber">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        </div>
+                    </div>
+                    <h2 id="receivables-val" class="metric-value">$0.00</h2>
+                    <span id="receivables-count-lbl" class="metric-subtitle">0 pending client payments</span>
+                </div>
+            </div>
+
+            <!-- Dashboard Middle: Health Gauge & Performance Summary -->
+            <div class="dashboard-grid">
+                <!-- Health Gauge Card -->
+                <div class="dashboard-card health-score-card">
+                    <div class="card-header">
+                        <h3>Business Health Gauge</h3>
+                        <span id="health-grade-badge" class="grade-badge grade-f">Pending Records</span>
+                    </div>
+                    <div class="gauge-wrapper">
+                        <div class="gauge-container">
+                            <svg class="gauge-svg" viewBox="0 0 160 160">
+                                <circle class="gauge-bg" cx="80" cy="80" r="68"></circle>
+                                <circle id="gauge-fill" class="gauge-fill" cx="80" cy="80" r="68" stroke-dasharray="427" stroke-dashoffset="427"></circle>
+                            </svg>
+                            <div class="gauge-text">
+                                <span id="health-score-num" class="score-value">0%</span>
+                                <span class="score-label">Health Score</span>
+                            </div>
+                        </div>
+                        <div class="gauge-info">
+                            <h4 id="health-status-title">No Business Data Entered</h4>
+                            <p id="health-status-desc">Add sales, expenses, and debts to generate your automated business health report.</p>
+                            <div class="health-breakdown-list">
+                                <div class="breakdown-row">
+                                    <span>Profit Margin Rating:</span>
+                                    <strong id="margin-rating-lbl">--</strong>
+                                </div>
+                                <div class="breakdown-row">
+                                    <span>Expense Efficiency:</span>
+                                    <strong id="expense-efficiency-lbl">--</strong>
+                                </div>
+                                <div class="breakdown-row">
+                                    <span>Debt Risk Exposure:</span>
+                                    <strong id="debt-risk-lbl">--</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Financial Performance Chart Card -->
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Revenue vs Expense Comparison</h3>
+                        <span class="card-subtitle">Visual Breakdown</span>
+                    </div>
+                    <div class="chart-container" id="chart-container">
+                        <!-- Custom SVG Bar Chart rendered dynamically -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Bottom: Expense Breakdown & Receivables/Payables -->
+            <div class="dashboard-grid bottom-grid">
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Expenses by Category</h3>
+                        <span class="card-subtitle">Where is money going?</span>
+                    </div>
+                    <div id="expense-categories-list" class="categories-list">
+                        <p class="empty-state">No expense records found.</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="card-header">
+                        <h3>Outstanding Debts & Credits Summary</h3>
+                        <span class="card-subtitle">Cash Flow Obligations</span>
+                    </div>
+                    <div class="debts-summary-box">
+                        <div class="debt-box-row">
+                            <div class="debt-box-info">
+                                <span class="debt-box-title">Money Owed to Business (Receivables)</span>
+                                <strong id="summary-receivables" class="debt-box-val text-green">$0.00</strong>
+                            </div>
+                            <span id="summary-receivables-count" class="badge-pill">0 Unpaid</span>
+                        </div>
+                        <div class="debt-box-row">
+                            <div class="debt-box-info">
+                                <span class="debt-box-title">Money Business Owes (Payables)</span>
+                                <strong id="summary-payables" class="debt-box-val text-red">$0.00</strong>
+                            </div>
+                            <span id="summary-payables-count" class="badge-pill">0 Unpaid</span>
+                        </div>
+                        <div class="debt-box-row net-debt-row">
+                            <div class="debt-box-info">
+                                <span class="debt-box-title">Net Credit Position</span>
+                                <strong id="summary-net-position" class="debt-box-val">$0.00</strong>
+                            </div>
+                            <span id="summary-net-status" class="status-badge badge-neutral">Balanced</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: BUSINESS RECORDS MANAGER -->
+        <section id="tab-records" class="tab-content">
+            <div class="records-header-bar">
+                <div>
+                    <h2>Business Records Log</h2>
+                    <p>Enter, filter, and track all Sales, Expenses, Debts, and Credits.</p>
+                </div>
+                <div class="records-filter-tabs">
+                    <button class="filter-btn active" data-filter="all">All Records</button>
+                    <button class="filter-btn" data-filter="sale">Sales</button>
+                    <button class="filter-btn" data-filter="expense">Expenses</button>
+                    <button class="filter-btn" data-filter="debt_owed_to_me">Owed to Me</button>
+                    <button class="filter-btn" data-filter="debt_i_owe">Money I Owe</button>
+                </div>
+            </div>
+
+            <div class="records-action-bar">
+                <div class="action-buttons-group">
+                    <button id="btn-add-sale" class="btn btn-accent-green">+ Add Sale</button>
+                    <button id="btn-add-expense" class="btn btn-outline-danger">+ Add Expense</button>
+                    <button id="btn-add-debt" class="btn btn-secondary">+ Add Debt / Credit</button>
+                </div>
+                <button id="btn-clear-all-records" class="btn btn-outline-danger btn-sm">Clear All Records</button>
+            </div>
+
+            <div class="records-table-wrapper">
+                <table class="records-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Title / Description</th>
+                            <th>Category / Person</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="records-table-body">
+                        <!-- Dynamically filled with records -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- TAB 3: SMART INSIGHTS -->
+        <section id="tab-insights" class="tab-content">
+            <div class="section-header">
+                <h2>Smart Business Insights</h2>
+                <p>Automated analysis and actionable alerts generated directly from your entered records.</p>
+            </div>
+
+            <div id="insights-container" class="insights-grid">
+                <!-- Dynamically generated insight cards -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal: Add New Record -->
+    <div id="record-modal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="modal-title">Add Business Record</h3>
+                <button class="close-modal-btn">&times;</button>
+            </div>
+            <form id="record-form">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="record-type-select" class="form-label">Record Type</label>
+                        <select id="record-type-select" class="form-input" required>
+                            <option value="sale">Sale / Revenue</option>
+                            <option value="expense">Business Expense</option>
+                            <option value="debt_owed_to_me">Money Owed to Me (Client Credit)</option>
+                            <option value="debt_i_owe">Money I Owe (Business Debt)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="record-date-input" class="form-label">Date</label>
+                            <input type="date" id="record-date-input" class="form-input" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="record-amount-input" class="form-label">Amount ($)</label>
+                            <input type="number" step="0.01" min="0.01" id="record-amount-input" class="form-input" placeholder="0.00" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="record-title-input" class="form-label">Title / Item Description</label>
+                        <input type="text" id="record-title-input" class="form-input" placeholder="e.g. Website Consulting Project, Office Rent" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="record-category-input" class="form-label">Category / Customer Name</label>
+                            <input type="text" id="record-category-input" class="form-input" placeholder="e.g. Acme Corp, Inventory, Marketing" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="record-status-select" class="form-label">Status</label>
+                            <select id="record-status-select" class="form-input">
+                                <option value="Paid">Paid / Completed</option>
+                                <option value="Unpaid">Unpaid / Pending</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary close-modal-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Record</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
